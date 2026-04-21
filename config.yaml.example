@@ -1,0 +1,91 @@
+# AI Research Agent Configuration
+
+# LLM Configuration
+llm:
+  provider: openai
+  model: gpt-4
+  temperature: 0.7
+  max_tokens: 2048
+
+# RAG Configuration
+rag:
+  retriever:
+    type: faiss
+    model_name: all-MiniLM-L6-v2
+    embedding_dimension: 384
+    index_type: flat  # or ivf for larger datasets
+  
+  pipeline:
+    top_k_documents: 5
+    chunk_size: 512
+    chunk_overlap: 50
+    
+  performance:
+    enable_caching: true
+    cache_dir: .cache
+    retrieval_timeout: 30
+
+# MCP Tools Configuration
+mcp_tools:
+  file_reader:
+    enabled: true
+    max_file_size_mb: 100
+    supported_formats:
+      - .txt
+      - .md
+      - .pdf
+      - .json
+      - .csv
+  
+  web_search:
+    enabled: true
+    timeout: 10
+    max_results: 10
+  
+  code_executor:
+    enabled: true
+    timeout: 30
+    sandbox: true
+
+# Document Configuration
+documents:
+  directory: ./data
+  auto_discover: true
+  supported_formats:
+    - .txt
+    - .md
+    - .pdf
+    - .json
+    - .csv
+  max_documents: 300
+
+# API Configuration
+api:
+  host: 0.0.0.0
+  port: 8000
+  workers: 4
+  reload: true
+  cors:
+    enabled: true
+    origins:
+      - "*"
+
+# Frontend Configuration
+frontend:
+  host: 0.0.0.0
+  port: 8501
+  theme: light
+  show_config: true
+
+# Logging
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/agent.log
+
+# Performance Tuning
+performance:
+  batch_size: 32
+  num_workers: 4
+  use_gpu: false
+  mixed_precision: false
