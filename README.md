@@ -2,17 +2,16 @@
 
 A sophisticated multi-tool AI agent combining **Retrieval Augmented Generation (RAG)**, **Model Context Protocol (MCP)**, and **LangChain** to answer queries over private documents and live web data with sub-150ms latency.
 
-## � **No API Credits Needed!** 
+
 
 This project supports **completely free, open-source LLMs**:
-- 🆓 **Ollama** (Easiest - Recommended)
-- 🆓 **LLaMA-cpp** (Most efficient)
-- 🆓 **HuggingFace** (Full models locally)
-- 💳 **OpenAI** (Optional, if you have credits)
+- **Ollama** (Easiest - Recommended)
+- **LLaMA-cpp** (Most efficient)
+- **HuggingFace** (Full models locally)
+- **OpenAI** (Optional, if you have credits)
 
-**👉 [FREE LLM SETUP GUIDE](FREE_LLM_GUIDE.md)** - Get started in 5 minutes with no API keys!
 
-## �🎯 Key Features
+## Key Features
 
 - **FAISS-Based Semantic Retrieval**: Sub-150ms latency on corpora up to 300 documents
 - **RAG Pipeline**: LangChain-powered document retrieval with LLM integration
@@ -22,7 +21,7 @@ This project supports **completely free, open-source LLMs**:
 - **Docker Support**: Containerized deployment for seamless setup
 - **Performance Optimized**: Caching, indexing, and efficient embeddings
 
-## 📋 Project Structure
+## Project Structure
 
 ```
 AI_Research_Agent/
@@ -47,7 +46,7 @@ AI_Research_Agent/
 └── README.md              # This file
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -118,7 +117,7 @@ The application will be available at:
 - Backend API: http://localhost:8000
 - API Docs: http://localhost:8000/docs
 
-## 📚 API Endpoints
+## API Endpoints
 
 ### Health & Status
 - `GET /health` - Health check
@@ -160,7 +159,7 @@ The application will be available at:
 - `POST /documents/upload` - Add new documents
 - `DELETE /cache` - Clear cache
 
-## 🔧 Configuration
+## Configuration
 
 ### Switching LLM Providers
 
@@ -224,7 +223,7 @@ retriever.build_index(documents)
 rag = RAGPipeline(retriever, llm_model="gpt-4")
 ```
 
-## 🤖 MCP Tools Usage
+## MCP Tools Usage
 
 ### File Reader
 ```python
@@ -259,14 +258,14 @@ result = CodeExecutorTool.execute_python("print('Hello, World!')")
 result = CodeExecutorTool.execute_shell("ls -la")
 ```
 
-## 📊 Performance Metrics
+## Performance Metrics
 
 - **Retrieval Latency**: <150ms for 300 documents (FAISS optimized)
 - **Embedding Model**: all-MiniLM-L6-v2 (384 dimensions)
 - **Throughput**: ~100 queries/second per instance
 - **Memory**: ~500MB base + ~5MB per 100 documents
 
-## � Documentation
+## Documentation
 
 - **[STUDENT_GUIDE.md](STUDENT_GUIDE.md)** ← **Start here if you have no API credits!** (3 steps, 5 min)
 - **[FREE_LLM_GUIDE.md](FREE_LLM_GUIDE.md)** - Detailed free LLM setup
@@ -274,7 +273,7 @@ result = CodeExecutorTool.execute_shell("ls -la")
 - **[MIGRATE_TO_FREE.md](MIGRATE_TO_FREE.md)** - Switching from OpenAI
 - **[DEVELOPMENT.md](DEVELOPMENT.md)** - Development & contribution guide
 
-## �🔍 Example Workflows
+##  Example Workflows
 
 ### Document Q&A
 1. Upload documents to `data/` directory
@@ -294,7 +293,7 @@ result = CodeExecutorTool.execute_shell("ls -la")
 3. Ask for code analysis, refactoring suggestions
 4. Agent reads, analyzes, and suggests improvements
 
-## 🛠️ Advanced Usage
+##  Advanced Usage
 
 ### Custom Document Processing
 
@@ -326,7 +325,7 @@ config = ConfigManager.load_config(".env.yaml")
 ConfigManager.save_config(config)
 ```
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### "API Disconnected"
 - Ensure FastAPI backend is running: `python -m uvicorn backend.main:app --reload`
@@ -346,7 +345,7 @@ ConfigManager.save_config(config)
 - Ensure OPENAI_API_KEY is set in .env file
 - Verify sufficient disk space and memory
 
-## 📈 Scaling Considerations
+##  Scaling Considerations
 
 ### For larger document corpora (>1000 docs):
 - Use GPU-accelerated embeddings
@@ -360,7 +359,7 @@ ConfigManager.save_config(config)
 - Implement request batching
 - Add async processing queues
 
-## 🔐 Security Notes
+##  Security Notes
 
 - Store API keys in environment variables (never in code)
 - Validate all user inputs
@@ -369,22 +368,18 @@ ConfigManager.save_config(config)
 - Use HTTPS for API endpoints
 - Add authentication for production deployment
 
-## 📄 License
+##  License
 
 This project is open source and available under the MIT License.
 
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📞 Support
+##  Support
 
 For issues and questions:
 - Open an issue in the repository
 - Check existing documentation
 - Review API documentation at `/docs` endpoint
 
-## 🚀 Future Enhancements
+##  Future Enhancements
 
 - [ ] Support for additional LLM providers (Claude, Gemini)
 - [ ] Real-time streaming responses
@@ -397,4 +392,3 @@ For issues and questions:
 
 ---
 
-Built with ❤️ using LangChain, FAISS, FastAPI, and Streamlit

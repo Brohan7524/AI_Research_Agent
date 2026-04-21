@@ -4,14 +4,17 @@ Provides REST API endpoints for RAG queries and agent reasoning.
 """
 from fastapi import FastAPI, HTTPException, File, UploadFile, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from typing import List, Optional, Dict, Any
 import os
 import sys
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Add parent directory to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent))
+
+load_dotenv()
 
 from src.rag.retriever import FAISSRetriever
 from src.rag.pipeline import RAGPipeline
@@ -38,11 +41,11 @@ app.add_middleware(
 config = ConfigManager.load_config()
 retriever = FAISSRetriever()
 rag_pipeline = None
-agent = MCPAgent()
 cache = CacheManager()
 
 # Get LLM provider from config/env
 llm_provider = os.getenv("LLM_PROVIDER", "ollama")
+agent = MCPAgent(llm_provider=llm_provider)
 
 # Track initialization status
 initialization_status = {"initialized": False, "error": None}
@@ -66,6 +69,7 @@ class DocumentUploadRequest(BaseModel):
 
 
 class IndexStats(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
     total_documents: int
     embedding_dimension: int
     model_name: str

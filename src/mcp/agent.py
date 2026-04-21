@@ -1,24 +1,33 @@
-"""
-Multi-step reasoning agent that orchestrates MCP tools and RAG.
-"""
+import os
 from typing import Any, Dict, List, Optional
-from langchain_openai import ChatOpenAI
 from langchain.schema import SystemMessage, HumanMessage, AIMessage
 from .tools import ToolRegistry
+from ..utils.llm_provider import LLMFactory
 
 
 class MCPAgent:
     """Multi-step reasoning agent with MCP tools."""
     
-    def __init__(self, llm_model: str = "gpt-4", max_iterations: int = 5):
+    def __init__(
+        self,
+        llm_provider: Optional[str] = None,
+        llm_model: Optional[str] = None,
+        max_iterations: int = 5,
+        **llm_kwargs
+    ):
         """
         Initialize agent.
         
         Args:
-            llm_model: OpenAI model name
+            llm_provider: LLM provider name
+            llm_model: Model name for the selected provider
             max_iterations: Maximum reasoning iterations
         """
-        self.llm = ChatOpenAI(model=llm_model, temperature=0.7)
+        self.llm_provider = llm_provider or os.getenv("LLM_PROVIDER", "ollama")
+        if llm_model:
+            llm_kwargs.setdefault("model", llm_model)
+
+        self.llm = LLMFactory.create(self.llm_provider, **llm_kwargs)
         self.tool_registry = ToolRegistry()
         self.max_iterations = max_iterations
         self.conversation_history = []
@@ -97,8 +106,7 @@ Keep track of all steps taken."""
         for iteration in range(self.max_iterations):
             try:
                 # Get LLM response
-                response = self.llm.invoke(self.conversation_history)
-                response_text = response.content
+                response_text = self.llm.chat(self.conversation_history)
                 
                 self.conversation_history.append(AIMessage(content=response_text))
                 

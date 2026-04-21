@@ -3,8 +3,54 @@ FAISS-based semantic retriever for RAG pipeline.
 Provides sub-150ms latency on corpora up to 300 documents.
 """
 import time
+import os
+import shutil
 from typing import List, Tuple, Optional
+from urllib.parse import unquote, urlparse
 import numpy as np
+import huggingface_hub
+
+if not hasattr(huggingface_hub, "cached_download"):
+    from huggingface_hub import hf_hub_download
+
+    def _cached_download_compat(url: str, cache_dir: Optional[str] = None, force_filename: Optional[str] = None,
+                                use_auth_token: Optional[str] = None, **kwargs) -> str:
+        """Backfill removed huggingface_hub.cached_download for sentence-transformers 2.2.x."""
+        parsed_url = urlparse(url)
+        path_parts = [unquote(part) for part in parsed_url.path.split("/") if part]
+
+        if "resolve" not in path_parts:
+            raise ValueError(f"Unsupported Hugging Face Hub URL: {url}")
+
+        resolve_index = path_parts.index("resolve")
+        repo_id = "/".join(path_parts[:resolve_index])
+        revision = path_parts[resolve_index + 1]
+        filename = "/".join(path_parts[resolve_index + 2:])
+
+        downloaded_path = hf_hub_download(
+            repo_id=repo_id,
+            filename=filename,
+            revision=revision,
+            cache_dir=cache_dir,
+            token=use_auth_token,
+            force_download=kwargs.get("force_download", False),
+            local_files_only=kwargs.get("local_files_only", False),
+            library_name=kwargs.get("library_name"),
+            library_version=kwargs.get("library_version"),
+            user_agent=kwargs.get("user_agent"),
+            legacy_cache_layout=kwargs.get("legacy_cache_layout", False),
+        )
+
+        if not force_filename:
+            return downloaded_path
+
+        target_path = os.path.join(cache_dir or os.path.dirname(downloaded_path), force_filename)
+        os.makedirs(os.path.dirname(target_path), exist_ok=True)
+        shutil.copy2(downloaded_path, target_path)
+        return target_path
+
+    huggingface_hub.cached_download = _cached_download_compat
+
 from sentence_transformers import SentenceTransformer
 import faiss
 

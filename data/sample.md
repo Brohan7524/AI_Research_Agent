@@ -1,91 +1,102 @@
-# Sample Document: AI Research Agent Features
+# 🧠 Introduction to Machine Learning
 
 ## Overview
 
-The AI Research Agent is a sophisticated system that combines multiple advanced technologies to enable intelligent document analysis and multi-step reasoning.
+Machine Learning (ML) is a subset of Artificial Intelligence (AI) that enables systems to learn from data and improve their performance without being explicitly programmed.
 
-## Core Components
+---
 
-### Retrieval Augmented Generation (RAG)
+## 📚 Types of Machine Learning
 
-RAG is a technique that enhances language models by providing them with relevant context from a knowledge base. This allows the model to:
+### 1. Supervised Learning
+- Learns from labeled data
+- Used for prediction and classification tasks
 
-- Answer questions based on specific documents
-- Cite sources for its answers
-- Provide more accurate and contextual responses
-- Scale to large document collections
+**Examples:**
+- Email spam detection
+- House price prediction
 
-The AI Research Agent uses FAISS (Facebook AI Similarity Search) to achieve sub-150ms latency on corpora up to 300 documents.
+---
 
-### Model Context Protocol (MCP)
+### 2. Unsupervised Learning
+- Works with unlabeled data
+- Finds hidden patterns or groupings
 
-MCP is an open standard that defines how AI agents can interact with external tools and systems. The AI Research Agent implements three key MCP-compliant tools:
+**Examples:**
+- Customer segmentation
+- Anomaly detection
 
-1. **File Reader**: Read and process local files
-2. **Web Search**: Find and retrieve information from the web
-3. **Code Executor**: Execute and analyze code safely
+---
 
-### LangChain Integration
+### 3. Reinforcement Learning
+- Learns through rewards and penalties
+- Common in robotics and gaming
 
-LangChain is a framework that simplifies building applications with large language models. The agent uses LangChain for:
+**Examples:**
+- Self-driving cars
+- Game-playing AI
 
-- Prompt management
-- Chain orchestration
-- Tool integration
-- Conversation memory
+---
 
-## Architecture
+## ⚙️ Key Concepts
 
-The system follows a modular architecture:
+### Features and Labels
+- **Features (X):** Input variables
+- **Labels (Y):** Output or target variable
 
-- **Backend API**: FastAPI serves all agent operations via REST endpoints
-- **Frontend UI**: Streamlit provides an interactive interface for users
-- **RAG Pipeline**: Combines document retrieval with LLM generation
-- **Agent**: Orchestrates tools for multi-step reasoning
+### Training vs Testing Data
+- Training data is used to build the model
+- Testing data evaluates performance
 
-## Performance Characteristics
+### Overfitting and Underfitting
+- **Overfitting:** Model memorizes data, performs poorly on new data
+- **Underfitting:** Model fails to learn patterns
 
-- **Retrieval Latency**: <150ms for 300 documents
-- **Embedding Model**: All-MiniLM-L6-v2 (384 dimensions)
-- **Supported Formats**: Text, Markdown, PDF, JSON, CSV
-- **Maximum Documents**: Tested up to 300 documents in single index
+---
 
-## Use Cases
+## 🧮 Common Algorithms
 
-1. **Document Analysis**: Quickly understand large document collections
-2. **Knowledge Base Q&A**: Build customer support systems
-3. **Research Assistance**: Find and synthesize information across sources
-4. **Code Analysis**: Understand and improve codebases
-5. **Content Summarization**: Extract key points from documents
+- Linear Regression
+- Logistic Regression
+- Decision Trees
+- Random Forest
+- Support Vector Machines
+- K-Means Clustering
+- Neural Networks
 
-## Deployment Options
+---
 
-The agent can be deployed in multiple ways:
+## 📊 Evaluation Metrics
 
-- **Local**: Direct Python execution for development
-- **Docker**: Containerized deployment for portability
-- **Docker Compose**: Multi-container orchestration
-- **Cloud**: Ready for Kubernetes or cloud platforms
+| Metric        | Description                          |
+|--------------|--------------------------------------|
+| Accuracy     | Correct predictions / total samples  |
+| Precision    | True positives / predicted positives |
+| Recall       | True positives / actual positives    |
+| F1 Score     | Harmonic mean of precision & recall  |
 
-## Configuration
+---
 
-Key configuration parameters:
+## 🚀 Applications
 
-- `RETRIEVER_MODEL`: Embedding model (default: all-MiniLM-L6-v2)
-- `TOP_K_DOCUMENTS`: Number of documents to retrieve (default: 5)
-- `CHUNK_SIZE`: Document chunk size in words (default: 512)
-- `OPENAI_API_KEY`: Required for LLM inference
+- Healthcare (disease prediction)
+- Finance (fraud detection)
+- E-commerce (recommendation systems)
+- Natural Language Processing (chatbots, translation)
+- Computer Vision (image recognition)
 
-## Security Considerations
+---
 
-The agent implements several security measures:
+## ❓ Sample Questions
 
-- Isolated code execution environments
-- Input validation and sanitization
-- No credentials stored in code
-- Audit logging for all operations
-- Rate limiting for API endpoints
+- What is the difference between supervised and unsupervised learning?
+- Explain overfitting with an example
+- List common machine learning algorithms
+- How is accuracy calculated?
+- What are real-world applications of ML?
 
-## Conclusion
+---
 
-The AI Research Agent represents a powerful combination of retrieval, generation, and reasoning capabilities, enabling intelligent document analysis and complex problem-solving workflows.
+## 📌 Conclusion
+
+Machine Learning is transforming industries by enabling systems to make intelligent decisions based on data. Understanding its fundamentals is essential for building modern AI applications.

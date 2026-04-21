@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""
-Interactive setup script for AI Research Agent.
-Choose your LLM provider and configure automatically.
-"""
 import os
 import sys
 import platform
@@ -34,31 +30,30 @@ def get_choice(options):
             num = int(choice)
             if 1 <= num <= len(options):
                 return num - 1
-            print("❌ Invalid choice. Try again.")
+            print("Invalid choice. Try again.")
         except ValueError:
-            print("❌ Please enter a number.")
+            print("Please enter a number.")
 
 
 def setup_ollama():
     """Setup Ollama configuration."""
-    print_header("Setting up Ollama (FREE)")
+    print_header("Setting up Ollama")
     
-    print("✅ Ollama is the easiest option!")
-    print("\n📥 Installation steps:")
+    print("\nInstallation steps:")
     print("  1. Visit https://ollama.ai")
-    print("  2. Download for your OS (Windows, Mac, Linux)")
+    print("  2. Download for your OS")
     print("  3. Install and run Ollama")
     print("  4. Open terminal and run: ollama pull mistral")
-    print("\n⏳ The model download (~4GB) takes 5-10 minutes...")
+    
     
     models = [
-        ("mistral", "7B - Balanced, recommended"),
-        ("neural-chat", "7B - Good for chat"),
-        ("orca-mini", "3B - Fast, lightweight"),
-        ("llama2", "7B - Popular alternative"),
+        ("mistral", "7B"),
+        ("neural-chat", "7B"),
+        ("orca-mini", "3B"),
+        ("llama2", "7B"),
     ]
     
-    print("\n📦 Available models:")
+    print("\Available models:")
     for i, (name, desc) in enumerate(models, 1):
         print_choice(i, name, desc)
     
@@ -71,7 +66,7 @@ def setup_ollama():
         "OLLAMA_MODEL": model
     }
     
-    print(f"\n✨ Downloading model '{model}'...")
+    print(f"\nDownloading model '{model}'...")
     print("   Run this command in your terminal:")
     print(f"   ollama pull {model}\n")
     
@@ -82,21 +77,21 @@ def setup_llama_cpp():
     """Setup LLaMA-cpp configuration."""
     print_header("Setting up LLaMA-cpp (FREE - Most Efficient)")
     
-    print("⚙️ LLaMA-cpp is fastest on CPU")
-    print("\n📥 Setup steps:")
+    print("LLaMA-cpp is fastest on CPU")
+    print("\nSetup steps:")
     print("  1. Create 'models' folder: mkdir models")
     print("  2. Download GGUF model from HuggingFace")
     print("  3. Place in models/ folder")
-    print("\n📦 Recommended models:")
+    print("\nRecommended models:")
     print("  • Mistral-7B GGUF (Fastest)")
     print("  • Llama-2 Chat GGUF")
     print("  • Find more at: https://huggingface.co/TheBloke/")
     
-    model_path = input("\n📁 Enter path to GGUF model (e.g., ./models/mistral.gguf): ").strip()
+    model_path = input("\nEnter path to GGUF model (e.g., ./models/mistral.gguf): ").strip()
     if not model_path:
         model_path = "./models/mistral-7b.gguf"
     
-    gpu_layers = input("🎮 GPU layers (0 for CPU only, 20+ for GPU): ").strip()
+    gpu_layers = input("GPU layers (0 for CPU only, 20+ for GPU): ").strip()
     if not gpu_layers:
         gpu_layers = "0"
     
@@ -106,26 +101,26 @@ def setup_llama_cpp():
         "LLAMA_N_GPU_LAYERS": gpu_layers
     }
     
-    print(f"\n✅ Download model to: {model_path}")
+    print(f"\nDownload model to: {model_path}")
     
     return config
 
 
 def setup_huggingface():
     """Setup HuggingFace configuration."""
-    print_header("Setting up HuggingFace (FREE - Full Models)")
+    print_header("Setting up HuggingFace")
     
-    print("🤗 Run full HuggingFace models locally")
+    print("Run full HuggingFace models locally")
     print("\nPopular models:")
     print("  • mistralai/Mistral-7B-Instruct-v0.1")
     print("  • meta-llama/Llama-2-7b-chat-hf")
     print("  • Intel/neural-chat-7b-v3-1")
     
-    model = input("\n🔍 Enter model name (or press Enter for Mistral): ").strip()
+    model = input("\nEnter model name (or press Enter for Mistral): ").strip()
     if not model:
         model = "mistralai/Mistral-7B-Instruct-v0.1"
     
-    device = input("🎮 Device (cpu or cuda): ").strip().lower()
+    device = input("Device (cpu or cuda): ").strip().lower()
     if device not in ["cpu", "cuda"]:
         device = "cpu"
     
@@ -140,13 +135,13 @@ def setup_huggingface():
 
 def setup_openai():
     """Setup OpenAI configuration."""
-    print_header("Setting up OpenAI (PAID)")
+    print_header("Setting up OpenAI")
     
-    print("⚠️ This requires OpenAI API credits")
+    print("This requires OpenAI API credits")
     
-    api_key = input("\n🔑 Enter your OpenAI API key (sk-...): ").strip()
+    api_key = input("\ Enter your OpenAI API key (sk-...): ").strip()
     if not api_key:
-        print("❌ API key required for OpenAI")
+        print("API key required for OpenAI")
         return None
     
     config = {
@@ -197,21 +192,21 @@ API_PORT=8000
     
     env_path = Path(".env")
     env_path.write_text(env_content)
-    print(f"✅ Configuration written to {env_path}")
+    print(f"Configuration written to {env_path}")
 
 
 def main():
     """Main setup function."""
-    print_header("🤖 AI Research Agent Setup")
+    print_header("AI Research Agent Setup")
     
     print("Welcome to the AI Research Agent!")
-    print("\n❓ Choose your LLM provider:")
+    print("\nChoose your LLM provider:")
     
     providers = [
-        ("Ollama (FREE - Easiest)", "🆓 Download & run locally, no config needed"),
-        ("LLaMA-cpp (FREE - Fastest)", "🆓 Most efficient on CPU"),
-        ("HuggingFace (FREE - Full Models)", "🆓 Run full models locally"),
-        ("OpenAI (PAID)", "💳 High quality, requires credits"),
+        ("Ollama (FREE - Easiest)", "Download & run locally, no config needed"),
+        ("LLaMA-cpp (FREE - Fastest)", "Most efficient on CPU"),
+        ("HuggingFace (FREE - Full Models)", "Run full models locally"),
+        ("OpenAI (PAID)", "High quality, requires credits"),
     ]
     
     for i, (name, desc) in enumerate(providers, 1):
@@ -232,26 +227,25 @@ def main():
     if config:
         write_env(config)
         
-        print_header("✅ Setup Complete!")
+        print_header("Setup Complete!")
         print(f"\nYour {providers[choice][0].split()[0]} setup is ready!")
         
         if choice == 0:
-            print("\n📝 Next steps:")
+            print("\nNext steps:")
             print("  1. Install Ollama from https://ollama.ai")
             print(f"  2. Download model: ollama pull {config['OLLAMA_MODEL']}")
             print("  3. Start backend: python -m uvicorn backend.main:app --reload")
             print("  4. Start frontend: streamlit run frontend/app.py")
             print("  5. Open http://localhost:8501")
         else:
-            print("\n📝 Next steps:")
+            print("\nNext steps:")
             print("  1. Run: pip install -r requirements.txt")
             print("  2. Start backend: python -m uvicorn backend.main:app --reload")
             print("  3. Start frontend: streamlit run frontend/app.py")
             print("  4. Open http://localhost:8501")
         
-        print("\n🎉 Ready to use! Questions? Check FREE_LLM_GUIDE.md")
     else:
-        print("❌ Setup cancelled")
+        print("Setup cancelled")
         sys.exit(1)
 
 
@@ -259,5 +253,5 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\n\n👋 Setup cancelled")
+        print("\nSetup cancelled")
         sys.exit(0)

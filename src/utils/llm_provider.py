@@ -6,7 +6,7 @@ from typing import Optional, Dict, Any
 import os
 from abc import ABC, abstractmethod
 from langchain_openai import ChatOpenAI
-from langchain.llms import LlamaCpp
+from langchain_community.llms import LlamaCpp, Ollama
 from langchain.schema import SystemMessage, HumanMessage
 
 
@@ -36,7 +36,6 @@ class OllamaProvider(LLMProvider):
             base_url: Ollama server URL
         """
         try:
-            from langchain.llms import Ollama
             self.llm = Ollama(model=model, base_url=base_url)
             self.model = model
         except ImportError:
